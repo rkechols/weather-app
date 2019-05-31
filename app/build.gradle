@@ -34,4 +34,6 @@ dependencies {
     implementation "org.jetbrains.anko:anko-common:$anko_version"
     //Gson
     implementation 'com.google.code.gson:gson:2.8.5'
+    //Picasso
+    implementation 'com.squareup.picasso:picasso:2.71828'
 }
