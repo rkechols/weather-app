@@ -2,7 +2,7 @@ package ss.virovitica.weatherapp.di
 
 import dagger.Component
 import dagger.android.AndroidInjectionModule
-import ss.virovitica.weatherapp.ui.WeatherApp
+import ss.virovitica.weatherapp.WeatherApp
 import javax.inject.Singleton
 
 @Singleton

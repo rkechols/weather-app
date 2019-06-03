@@ -1,4 +1,4 @@
-package ss.virovitica.weatherapp.ui.activity.main
+package ss.virovitica.weatherapp.activity.main
 
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
@@ -6,7 +6,7 @@ import android.support.v7.widget.LinearLayoutManager
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_main.*
 import ss.virovitica.weatherapp.R
-import ss.virovitica.weatherapp.ui.adapter.ForecastListAdapter
+import ss.virovitica.weatherapp.adapter.ForecastListAdapter
 import ss.virovitica.weatherapp.domain.model.ForecastList
 import javax.inject.Inject
 

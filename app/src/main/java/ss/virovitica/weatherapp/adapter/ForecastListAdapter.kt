@@ -1,4 +1,4 @@
-package ss.virovitica.weatherapp.ui.adapter
+package ss.virovitica.weatherapp.adapter
 
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
@@ -9,7 +9,7 @@ import kotlinx.android.synthetic.main.item_forecast.view.*
 import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.domain.model.Forecast
 import ss.virovitica.weatherapp.domain.model.ForecastList
-import ss.virovitica.weatherapp.ui.utility.ctx
+import ss.virovitica.weatherapp.utility.ctx
 
 class ForecastListAdapter(private val itemClick: (Forecast) -> Unit): RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(){
     var weekForecast: ForecastList = ForecastList()

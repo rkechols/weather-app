@@ -1,10 +1,11 @@
-package ss.virovitica.weatherapp.ui.activity.main
+package ss.virovitica.weatherapp.activity.main
 
 import ss.virovitica.weatherapp.domain.model.ForecastList
-import ss.virovitica.weatherapp.general.Listener
+import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
-class MainPresenter @Inject constructor(private val view: IMainView, private val interactor: IMainInteractor): IMainPresenter, Listener {
+class MainPresenter @Inject constructor(private val view: IMainView, private val interactor: IMainInteractor): IMainPresenter,
+    Listener {
     private val zipCode = "45140"
 
     override fun getWeather(){

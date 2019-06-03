@@ -1,9 +1,9 @@
-package ss.virovitica.weatherapp.ui.activity.main
+package ss.virovitica.weatherapp.activity.main
 
 import org.jetbrains.anko.doAsync
 import org.jetbrains.anko.uiThread
 import ss.virovitica.weatherapp.domain.command.RequestForecastCommand
-import ss.virovitica.weatherapp.general.Listener
+import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
 class MainInteractor @Inject constructor(): IMainInteractor {

@@ -1,4 +1,4 @@
-package ss.virovitica.weatherapp.ui.utility
+package ss.virovitica.weatherapp.utility
 
 import android.content.Context
 import android.view.View

@@ -1,4 +1,4 @@
-package ss.virovitica.weatherapp.ui.activity.main
+package ss.virovitica.weatherapp.activity.main
 
 import ss.virovitica.weatherapp.domain.model.ForecastList
 

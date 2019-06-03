@@ -3,8 +3,8 @@ package ss.virovitica.weatherapp.di
 import dagger.Module
 import dagger.Provides
 import org.jetbrains.anko.toast
-import ss.virovitica.weatherapp.ui.activity.main.*
-import ss.virovitica.weatherapp.ui.adapter.ForecastListAdapter
+import ss.virovitica.weatherapp.activity.main.*
+import ss.virovitica.weatherapp.adapter.ForecastListAdapter
 
 @Module
 class MainModule {
