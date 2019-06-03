@@ -11,7 +11,8 @@ import ss.virovitica.weatherapp.domain.model.Forecast
 import ss.virovitica.weatherapp.domain.model.ForecastList
 import ss.virovitica.weatherapp.ui.utility.ctx
 
-class ForecastListAdapter(private val weekForecast : ForecastList, private val itemClick: (Forecast) -> Unit): RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(){
+class ForecastListAdapter(private val itemClick: (Forecast) -> Unit): RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(){
+    lateinit var weekForecast: ForecastList
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.ctx).inflate(R.layout.item_forecast, parent, false)
@@ -25,7 +26,6 @@ class ForecastListAdapter(private val weekForecast : ForecastList, private val i
     override fun getItemCount(): Int = weekForecast.size
 
     class ViewHolder(private val view: View, val itemClick: (Forecast) -> Unit): RecyclerView.ViewHolder(view){
-
         fun bindForecast(forecast: Forecast){
             with(forecast){
                 Glide.with(view).load(iconUrl).into(itemView.date.icon)
