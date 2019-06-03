@@ -9,6 +9,11 @@ class RealmHelper {
 
     fun <T> use(f: Realm.() -> T): T {
         val realm = Realm.getDefaultInstance()
-        realm.use { return it.f() }
+        realm.use {
+            it.beginTransaction()
+            val answer = it.f()
+            it.commitTransaction()
+            return answer
+        }
     }
 }

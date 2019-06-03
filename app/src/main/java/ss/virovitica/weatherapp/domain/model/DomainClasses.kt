@@ -11,4 +11,4 @@ data class ForecastList(val city: City = City(), val country: String = "UNINITIA
     operator fun get(position: Int) = dailyForecast[position]
 }
 
-data class Forecast(val date: String, val description: String, val high: Int, val low: Int, val iconUrl: String): RealmObject()
+data class Forecast(val date: String = "UNINITIALIZED", val description: String = "UNINITIALIZED", val high: Int = 0, val low: Int = 0, val iconUrl: String = "UNINITIALIZED"): RealmObject()
