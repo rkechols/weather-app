@@ -9,7 +9,7 @@ import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.ui.adapter.ForecastListAdapter
 import ss.virovitica.weatherapp.domain.command.RequestForecastCommand
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity() { //TODO: continue reading about Kotlin at section 13.3
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)

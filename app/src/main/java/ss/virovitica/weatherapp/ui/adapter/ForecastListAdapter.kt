@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import com.squareup.picasso.Picasso
+import com.bumptech.glide.Glide
 import org.jetbrains.anko.find
 import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.domain.model.Forecast
@@ -26,10 +26,7 @@ class ForecastListAdapter(private val weekForecast : ForecastList, private val i
 
     override fun getItemCount(): Int = weekForecast.size
 
-    interface OnItemClickListener {
-        operator fun invoke(forecast: Forecast)
-    }
-    class ViewHolder(view: View, val itemClick: (Forecast) -> Unit): RecyclerView.ViewHolder(view){
+    class ViewHolder(private val view: View, val itemClick: (Forecast) -> Unit): RecyclerView.ViewHolder(view){
         private val iconView = view.find<ImageView>(R.id.icon)
         private val dateView = view.find<TextView>(R.id.date)
         private val descriptionView = view.find<TextView>(R.id.description)
@@ -38,7 +35,7 @@ class ForecastListAdapter(private val weekForecast : ForecastList, private val i
 
         fun bindForecast(forecast: Forecast){
             with(forecast){
-                Picasso.get().load(iconUrl).into(iconView)
+                Glide.with(view).load(iconUrl).into(iconView)
                 dateView.text = date
                 descriptionView.text = description
                 maxTemperatureView.text = "$high"
