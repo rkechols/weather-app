@@ -8,6 +8,7 @@ import dagger.android.HasActivityInjector
 import io.realm.Realm
 import ss.virovitica.weatherapp.di.AppComponent
 import ss.virovitica.weatherapp.di.AppModule
+import ss.virovitica.weatherapp.di.DaggerAppComponent
 import javax.inject.Inject
 
 class WeatherApp: Application(), HasActivityInjector {

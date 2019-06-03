@@ -12,7 +12,7 @@ import ss.virovitica.weatherapp.domain.model.ForecastList
 import ss.virovitica.weatherapp.ui.utility.ctx
 
 class ForecastListAdapter(private val itemClick: (Forecast) -> Unit): RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(){
-    lateinit var weekForecast: ForecastList
+    var weekForecast: ForecastList = ForecastList()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.ctx).inflate(R.layout.item_forecast, parent, false)
@@ -28,7 +28,7 @@ class ForecastListAdapter(private val itemClick: (Forecast) -> Unit): RecyclerVi
     class ViewHolder(private val view: View, val itemClick: (Forecast) -> Unit): RecyclerView.ViewHolder(view){
         fun bindForecast(forecast: Forecast){
             with(forecast){
-                Glide.with(view).load(iconUrl).into(itemView.date.icon)
+                Glide.with(view).load(iconUrl).into(itemView.icon)
                 itemView.date.text = date
                 itemView.description.text = description
                 itemView.maxTemperature.text = "$high"
