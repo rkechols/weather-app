@@ -1,8 +1,9 @@
 package ss.virovitica.weatherapp.domain.mapper
 
-import ss.virovitica.weatherapp.data.Forecast
+import io.realm.RealmList
+import ss.virovitica.weatherapp.net.Forecast
 import ss.virovitica.weatherapp.domain.model.ForecastList
-import ss.virovitica.weatherapp.data.ForecastResult
+import ss.virovitica.weatherapp.net.ForecastResult
 import ss.virovitica.weatherapp.domain.model.Forecast as ModelForecast
 import java.text.DateFormat
 import java.util.*
@@ -16,11 +17,14 @@ class ForecastDataMapper {
             convertForecastListToDomain(forecast.list)
         )
     }
-    private fun convertForecastListToDomain(list: List<Forecast>): List<ModelForecast>{
-        return list.mapIndexed{ i, forecast ->
+    private fun convertForecastListToDomain(list: List<Forecast>): RealmList<ModelForecast>{
+        val tempList: List<ModelForecast> = list.mapIndexed{ i, forecast ->
             val dt = Calendar.getInstance().timeInMillis + TimeUnit.DAYS.toMillis(i.toLong())
             convertForecastItemToDomain(forecast.copy(dt = dt))
         }
+        val realmList = RealmList<ModelForecast>()
+        tempList.forEach {realmList.add(it)}
+        return realmList
     }
     private fun convertForecastItemToDomain(forecast: Forecast): ModelForecast{
         return ModelForecast(convertDate(forecast.dt), forecast.weather[0].description, forecast.temp.max.toInt(), forecast.temp.min.toInt(), generateIconUrl(forecast.weather[0].icon))

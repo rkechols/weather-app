@@ -26,14 +26,16 @@ class ForecastListAdapter(private val itemClick: (Forecast) -> Unit): RecyclerVi
     override fun getItemCount(): Int = weekForecast.size
 
     class ViewHolder(private val view: View, val itemClick: (Forecast) -> Unit): RecyclerView.ViewHolder(view){
-        fun bindForecast(forecast: Forecast){
-            with(forecast){
-                Glide.with(view).load(iconUrl).into(itemView.icon)
-                itemView.date.text = date
-                itemView.description.text = description
-                itemView.maxTemperature.text = "$high"
-                itemView.minTemperature.text = "$low"
-                itemView.setOnClickListener{itemClick(this)}
+        fun bindForecast(forecast: Forecast?){
+            if(forecast != null) {
+                with(forecast) {
+                    Glide.with(view).load(iconUrl).into(itemView.icon)
+                    itemView.date.text = date
+                    itemView.description.text = description
+                    itemView.maxTemperature.text = "$high"
+                    itemView.minTemperature.text = "$low"
+                    itemView.setOnClickListener { itemClick(this) }
+                }
             }
         }
     }

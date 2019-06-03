@@ -1,4 +1,4 @@
-package ss.virovitica.weatherapp.data
+package ss.virovitica.weatherapp.net
 
 import android.util.Log
 import com.google.gson.Gson
