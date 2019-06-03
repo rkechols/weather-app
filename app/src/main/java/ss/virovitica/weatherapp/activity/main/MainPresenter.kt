@@ -20,7 +20,7 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
     override fun onSuccess(forecastList: ForecastList) {
         database.use{
             deleteAll()
-            copyToRealm(forecastList)
+            //copyToRealm(forecastList) //TODO: save things into Realm
         }
         setWeather(forecastList)
     }
