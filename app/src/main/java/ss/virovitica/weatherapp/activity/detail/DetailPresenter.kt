@@ -5,16 +5,19 @@ import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
 class DetailPresenter @Inject constructor(private val view: IDetailView, private val interactor: IDetailInteractor): IDetailPresenter, Listener<Forecast> {
+    private lateinit var forecastId: String
     override fun getForecastById(id: String) {
         interactor.getForecastById(id, this)
     }
 
     override fun onSuccess(item: Forecast) {
+        forecastId = item.id
         view.setForecast(item)
-        view.toast("TODO: show a different forecast")
     }
 
     override fun onError() {
         view.toast("Failed to load the forecast")
     }
+
+    override fun getForecastID(): String = forecastId
 }

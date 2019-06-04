@@ -61,4 +61,6 @@ class DetailActivity: AppCompatActivity(), IDetailView {
     override fun toast(message: String){
         longToast(message)
     }
+
+    fun getForecastId(): String = presenter.getForecastID()
 }
