@@ -7,6 +7,8 @@ class RealmHelper {
         val instance by lazy { RealmHelper() }
     }
 
+    val realm: Realm = Realm.getDefaultInstance()
+
     fun <T> use(f: Realm.() -> T): T {
         val realm = Realm.getDefaultInstance()
         realm.use {
@@ -15,5 +17,17 @@ class RealmHelper {
             it.commitTransaction()
             return answer
         }
+    }
+
+    fun requestForecast(id: Long): Forecast? {
+        var answer: Forecast? = null
+        use {
+            answer = where(Forecast::class.java).equalTo("id", id).findFirst()
+        }
+        return answer
+    }
+
+    fun close(){
+        realm.close()
     }
 }

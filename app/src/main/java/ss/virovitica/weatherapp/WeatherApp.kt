@@ -9,6 +9,7 @@ import io.realm.Realm
 import ss.virovitica.weatherapp.di.AppComponent
 import ss.virovitica.weatherapp.di.AppModule
 import ss.virovitica.weatherapp.di.DaggerAppComponent
+import ss.virovitica.weatherapp.domain.model.RealmHelper
 import javax.inject.Inject
 
 class WeatherApp: Application(), HasActivityInjector {
@@ -16,7 +17,6 @@ class WeatherApp: Application(), HasActivityInjector {
         private lateinit var appComponent: AppComponent
         lateinit var instance: WeatherApp
             private set
-        private lateinit var realm: Realm
     }
     private lateinit var dispatchingAndroidActivityInjector: DispatchingAndroidInjector<Activity>
 
@@ -33,7 +33,6 @@ class WeatherApp: Application(), HasActivityInjector {
         appComponent.inject(this)
         //initialize Realm
         Realm.init(instance)
-        realm = Realm.getDefaultInstance() //first open
     }
 
     private fun buildComponent(): AppComponent =
@@ -42,7 +41,7 @@ class WeatherApp: Application(), HasActivityInjector {
             .build()
 
     override fun onTerminate() {
-        realm.close() //last close
+        RealmHelper.instance.close() //last close
         super.onTerminate()
     }
 
