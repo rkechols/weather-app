@@ -4,19 +4,22 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.Toolbar
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_detail.*
 import org.jetbrains.anko.ctx
+import org.jetbrains.anko.find
 import org.jetbrains.anko.longToast
 import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.domain.model.Forecast
+import ss.virovitica.weatherapp.utility.ToolbarManager
 import ss.virovitica.weatherapp.utility.color
 import ss.virovitica.weatherapp.utility.textColor
 import javax.inject.Inject
 
-class DetailActivity: AppCompatActivity(), IDetailView {
+class DetailActivity: AppCompatActivity(), IDetailView, ToolbarManager {
     companion object {
         val ID_KEY = "DetailActivity:id"
         val CITY_NAME_KEY = "DetailActivity:cityName"
@@ -28,6 +31,7 @@ class DetailActivity: AppCompatActivity(), IDetailView {
         }
     }
     private lateinit var presenter: IDetailPresenter
+    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
 
     @Inject
     fun inject(presenterIn: IDetailPresenter){
@@ -38,7 +42,9 @@ class DetailActivity: AppCompatActivity(), IDetailView {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
-        title = intent.getStringExtra(CITY_NAME_KEY)
+        initToolbar()
+        toolbarTitle = intent.getStringExtra(CITY_NAME_KEY)
+        enableHomeAsUp { onBackPressed() }
         presenter.getForecastById(intent.getStringExtra(ID_KEY))
     }
 

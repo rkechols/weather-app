@@ -3,17 +3,21 @@ package ss.virovitica.weatherapp.activity.main
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.Toolbar
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_main.*
+import org.jetbrains.anko.find
 import org.jetbrains.anko.longToast
 import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.adapter.ForecastListAdapter
 import ss.virovitica.weatherapp.domain.model.ForecastList
+import ss.virovitica.weatherapp.utility.ToolbarManager
 import javax.inject.Inject
 
-class MainActivity: AppCompatActivity(), IMainView { //TODO: chapter 24
+class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: chapter 24
     private lateinit var presenter: IMainPresenter
     private lateinit var adapter: ForecastListAdapter
+    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
 
     @Inject
     fun inject(presenterIn: IMainPresenter, adapterIn: ForecastListAdapter){
@@ -25,8 +29,10 @@ class MainActivity: AppCompatActivity(), IMainView { //TODO: chapter 24
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        initToolbar()
         //set up the recycler view
         forecastList.layoutManager = LinearLayoutManager(this)
+        attachToScroll(forecastList)
         forecastList.adapter = adapter
         //get weather (async)
         getWeather()
@@ -40,6 +46,7 @@ class MainActivity: AppCompatActivity(), IMainView { //TODO: chapter 24
     override fun getWeather() = presenter.getWeather()
 
     override fun setWeather(weekForecast: ForecastList){ //callback from getWeather
+        toolbarTitle = "${weekForecast.city} (${weekForecast.country})"
         adapter.cityName = weekForecast.city?.name
         adapter.weekForecast = weekForecast
         adapter.notifyDataSetChanged()
