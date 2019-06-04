@@ -19,7 +19,7 @@ class RealmHelper {
         }
     }
 
-    fun requestForecast(id: Long): Forecast? {
+    fun requestForecast(id: String): Forecast? {
         var answer: Forecast? = null
         use {
             answer = where(Forecast::class.java).equalTo("id", id).findFirst()

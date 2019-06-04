@@ -11,7 +11,8 @@
             android:theme="@style/AppTheme"
             tools:ignore="GoogleAppIndexingWarning"
             android:allowBackup="true">
-        <activity android:name="ss.virovitica.weatherapp.activity.main.MainActivity">
+        <activity android:name="ss.virovitica.weatherapp.activity.main.MainActivity"
+                  android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 

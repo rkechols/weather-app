@@ -15,5 +15,5 @@ class MainModule {
     @Provides @PerActivity
     fun provideMainInteractor(interactor: MainInteractor): IMainInteractor = interactor
     @Provides @PerActivity
-    fun provideAdapter(activity: MainActivity) = ForecastListAdapter{activity.toast(it.date)}
+    fun provideAdapter() = ForecastListAdapter()
 }

@@ -25,8 +25,7 @@ class MainInteractor @Inject constructor(private val database: RealmHelper): IMa
         }
     }
 
-    override fun getForecast(index: Int): Forecast? { //TODO: use this function when they click on one of the ViewHolders
-        if(forecastList == null) return null
-        return forecastList!![index] //why the heck do I still need the !! operator?
+    override fun getForecast(id: String): Forecast? {
+        return database.requestForecast(id)
     }
 }
