@@ -11,7 +11,7 @@ import ss.virovitica.weatherapp.adapter.ForecastListAdapter
 import ss.virovitica.weatherapp.domain.model.ForecastList
 import javax.inject.Inject
 
-class MainActivity: AppCompatActivity(), IMainView { //TODO: I tried doing chapter 19 in Realm not SQLite, and got wrecked. but, I read on to chapter 23
+class MainActivity: AppCompatActivity(), IMainView { //TODO: chapter 24
     private lateinit var presenter: IMainPresenter
     private lateinit var adapter: ForecastListAdapter
 

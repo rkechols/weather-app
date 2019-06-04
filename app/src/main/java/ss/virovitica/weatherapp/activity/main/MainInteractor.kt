@@ -15,7 +15,8 @@ class MainInteractor @Inject constructor(private val database: RealmHelper): IMa
         doAsync {
             val result = RequestForecastCommand(zipCode).execute()
             uiThread {
-                listener.onSuccess(result)
+                if(result.size > 0) listener.onSuccess(result)
+                else listener.onError()
             }
             forecastList = result
             database.use {
