@@ -15,6 +15,7 @@ import ss.virovitica.weatherapp.utility.ctx
 
 class ForecastListAdapter: RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(){
     var weekForecast: ForecastList = ForecastList()
+    var cityName: String? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.ctx).inflate(R.layout.item_forecast, parent, false)
@@ -22,7 +23,7 @@ class ForecastListAdapter: RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int)  {
-        holder.bindForecast(weekForecast[position])
+        holder.bindForecast(weekForecast[position], cityName)
     }
 
     override fun getItemCount(): Int = weekForecast.size
@@ -31,8 +32,10 @@ class ForecastListAdapter: RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(
         private lateinit var context: Context
         private lateinit var forecastID: String
         private val listener: View.OnClickListener = this
+        private var cityName: String? = null
 
-        fun bindForecast(forecast: Forecast?){
+        fun bindForecast(forecast: Forecast?, cityName: String?){
+            this.cityName = cityName
             context = itemView.context
             forecastID = forecast?.id ?: "UNINITIALIZED"
             if(forecast != null) {
@@ -48,7 +51,7 @@ class ForecastListAdapter: RecyclerView.Adapter<ForecastListAdapter.ViewHolder>(
         }
 
         override fun onClick(v: View?) {
-            val intent = DetailActivity.newIntent(context, forecastID)
+            val intent = DetailActivity.newIntent(context, forecastID, cityName)
             context.startActivity(intent)
         }
     }

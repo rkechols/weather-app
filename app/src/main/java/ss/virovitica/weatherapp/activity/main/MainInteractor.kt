@@ -11,7 +11,7 @@ import javax.inject.Inject
 
 class MainInteractor @Inject constructor(private val database: RealmHelper): IMainInteractor {
     var forecastList: ForecastList? = null
-    override fun getWeather(zipCode: String, listener: Listener) {
+    override fun getWeather(zipCode: String, listener: Listener<ForecastList>) {
         doAsync {
             val result = RequestForecastCommand(zipCode).execute()
             uiThread {

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_main.*
+import org.jetbrains.anko.longToast
 import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.adapter.ForecastListAdapter
 import ss.virovitica.weatherapp.domain.model.ForecastList
@@ -34,7 +35,12 @@ class MainActivity: AppCompatActivity(), IMainView { //TODO: I tried doing chapt
     override fun getWeather() = presenter.getWeather()
 
     override fun setWeather(weekForecast: ForecastList){ //callback from getWeather
+        adapter.cityName = weekForecast.city?.name
         adapter.weekForecast = weekForecast
         adapter.notifyDataSetChanged()
+    }
+
+    override fun toast(message: String) {
+        longToast(message)
     }
 }

@@ -9,10 +9,8 @@ import com.bumptech.glide.Glide
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_detail.*
 import org.jetbrains.anko.ctx
-import org.jetbrains.anko.doAsync
-import org.jetbrains.anko.uiThread
+import org.jetbrains.anko.longToast
 import ss.virovitica.weatherapp.R
-import ss.virovitica.weatherapp.domain.command.RequestDayForecastCommand
 import ss.virovitica.weatherapp.domain.model.Forecast
 import ss.virovitica.weatherapp.utility.color
 import javax.inject.Inject
@@ -21,9 +19,10 @@ class DetailActivity: AppCompatActivity(), IDetailView {
     companion object {
         val ID_KEY = "DetailActivity:id"
         val CITY_NAME_KEY = "DetailActivity:cityName"
-        fun newIntent(context: Context, id: String): Intent {
+        fun newIntent(context: Context, id: String, cityName: String?): Intent {
             val intent = Intent(context, DetailActivity::class.java)
             intent.putExtra(ID_KEY, id)
+            intent.putExtra(CITY_NAME_KEY, cityName)
             return intent
         }
     }
@@ -39,14 +38,7 @@ class DetailActivity: AppCompatActivity(), IDetailView {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
         title = intent.getStringExtra(CITY_NAME_KEY)
-        doAsync {
-            val result: Forecast? = RequestDayForecastCommand(intent.getStringExtra(ID_KEY)).execute()
-            if(result != null) {
-                uiThread {
-                    //setForecast(result) //TODO
-                }
-            }
-        }
+        presenter.getForecastById(intent.getStringExtra(ID_KEY))
     }
 
     override fun setForecast(forecast: Forecast) = with(forecast){
@@ -63,5 +55,9 @@ class DetailActivity: AppCompatActivity(), IDetailView {
             in 0..15 -> android.R.color.holo_orange_dark
             else -> android.R.color.holo_green_dark
         }))
+    }
+
+    override fun toast(message: String){
+        longToast(message)
     }
 }

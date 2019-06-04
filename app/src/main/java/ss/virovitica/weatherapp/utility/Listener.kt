@@ -1,8 +1,6 @@
 package ss.virovitica.weatherapp.utility
 
-import ss.virovitica.weatherapp.domain.model.ForecastList
-
-interface Listener {
-    fun onSuccess(forecastList: ForecastList)
+interface Listener<T> {
+    fun onSuccess(item: T)
     fun onError()
 }

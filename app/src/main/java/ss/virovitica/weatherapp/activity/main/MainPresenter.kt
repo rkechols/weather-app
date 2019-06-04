@@ -4,23 +4,22 @@ import ss.virovitica.weatherapp.domain.model.ForecastList
 import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
-class MainPresenter @Inject constructor(private val view: IMainView, private val interactor: IMainInteractor): IMainPresenter,
-    Listener {
-    private val zipCode = "45140"
+class MainPresenter @Inject constructor(private val view: IMainView, private val interactor: IMainInteractor): IMainPresenter, Listener<ForecastList> {
+    private val zipCode = "84606"
 
     override fun getWeather(){
-        interactor.getWeather(zipCode, this)
+        interactor.getWeather(zipCode, this as Listener<ForecastList>)
     }
 
     override fun setWeather(forecastList: ForecastList) {
         view.setWeather(forecastList)
     }
 
-    override fun onSuccess(forecastList: ForecastList) {
-        setWeather(forecastList)
+    override fun onSuccess(item: ForecastList) {
+        setWeather(item)
     }
 
     override fun onError() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        view.toast("Failed to load the forecast")
     }
 }
