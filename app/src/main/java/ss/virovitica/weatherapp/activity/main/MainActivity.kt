@@ -32,6 +32,11 @@ class MainActivity: AppCompatActivity(), IMainView { //TODO: I tried doing chapt
         getWeather()
     }
 
+    override fun onDestroy() {
+        presenter.closeDatabase()
+        super.onDestroy()
+    }
+
     override fun getWeather() = presenter.getWeather()
 
     override fun setWeather(weekForecast: ForecastList){ //callback from getWeather

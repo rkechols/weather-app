@@ -13,6 +13,7 @@ import org.jetbrains.anko.longToast
 import ss.virovitica.weatherapp.R
 import ss.virovitica.weatherapp.domain.model.Forecast
 import ss.virovitica.weatherapp.utility.color
+import ss.virovitica.weatherapp.utility.textColor
 import javax.inject.Inject
 
 class DetailActivity: AppCompatActivity(), IDetailView {
@@ -50,11 +51,11 @@ class DetailActivity: AppCompatActivity(), IDetailView {
 
     private fun bindWeather(vararg views: Pair<Int, TextView>) = views.forEach {
         it.second.text = it.first.toString()
-        it.second.setTextColor(color(when (it.first) {
+        it.second.textColor = color(when (it.first) {
             in -50..0 -> android.R.color.holo_red_dark
             in 0..15 -> android.R.color.holo_orange_dark
             else -> android.R.color.holo_green_dark
-        }))
+        })
     }
 
     override fun toast(message: String){

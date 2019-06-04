@@ -3,6 +3,7 @@ package ss.virovitica.weatherapp.utility
 import android.content.Context
 import android.support.v4.content.ContextCompat
 import android.view.View
+import android.widget.TextView
 import java.text.DateFormat
 import java.util.*
 
@@ -15,3 +16,7 @@ fun Long.toDateString(dateFormat: Int = DateFormat.MEDIUM): String {
 }
 
 fun Context.color(res: Int): Int = ContextCompat.getColor(this, res)
+
+var TextView.textColor: Int
+    get() = currentTextColor
+    set(v) = setTextColor(v)

@@ -1,22 +1,22 @@
 package ss.virovitica.weatherapp.domain.model
 
 import io.realm.Realm
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RealmHelper {
-    companion object {
-        val instance by lazy { RealmHelper() }
-    }
+@Singleton
+class RealmHelper @Inject constructor() {
 
     val realm: Realm = Realm.getDefaultInstance()
 
     fun <T> use(f: Realm.() -> T): T {
         val realm = Realm.getDefaultInstance()
-        realm.use {
-            it.beginTransaction()
-            val answer = it.f()
-            it.commitTransaction()
-            return answer
-        }
+        val answer: T
+        realm.beginTransaction()
+        answer = realm.f()
+        realm.commitTransaction()
+        realm.close()
+        return answer
     }
 
     fun requestForecast(id: String): Forecast? {

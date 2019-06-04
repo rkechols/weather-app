@@ -28,4 +28,8 @@ class MainInteractor @Inject constructor(private val database: RealmHelper): IMa
     override fun getForecast(id: String): Forecast? {
         return database.requestForecast(id)
     }
+
+    override fun closeDatabase() {
+        database.close()
+    }
 }

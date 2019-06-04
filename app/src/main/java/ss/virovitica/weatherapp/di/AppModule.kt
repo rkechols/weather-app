@@ -13,8 +13,8 @@ class AppModule(private val app: WeatherApp) {
     fun provideWeatherApp() = app
     @Provides @Singleton
     fun provideMainModule() = MainModule()
-    @Provides @Singleton
-    fun provideRealmHelper() = RealmHelper.instance
+    /*@Provides @Singleton
+    fun provideRealmHelper() = RealmHelper.instance*/
     @Provides
     fun provideDefaultForecast() = Forecast()
 }

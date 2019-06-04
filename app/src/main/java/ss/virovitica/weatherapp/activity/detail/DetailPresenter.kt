@@ -10,7 +10,7 @@ class DetailPresenter @Inject constructor(private val view: IDetailView, private
     }
 
     override fun onSuccess(item: Forecast) {
-        //view.setForecast(item) //TODO
+        view.setForecast(item)
         view.toast("TODO: show a different forecast")
     }
 

@@ -41,7 +41,7 @@ class WeatherApp: Application(), HasActivityInjector {
             .build()
 
     override fun onTerminate() {
-        RealmHelper.instance.close() //last close
+        //RealmHelper.instance.close() //last close
         super.onTerminate()
     }
 
