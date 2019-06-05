@@ -1,14 +1,16 @@
 package ss.virovitica.weatherapp.activity.main
 
+import ss.virovitica.weatherapp.activity.settings.SettingsPresenter
 import ss.virovitica.weatherapp.domain.model.ForecastList
+import ss.virovitica.weatherapp.utility.DelegatesExt
 import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
 class MainPresenter @Inject constructor(private val view: IMainView, private val interactor: IMainInteractor): IMainPresenter, Listener<ForecastList> {
-    private val zipCode = "10117"
+    override var zipCode: Long by DelegatesExt.longPreference(view.ctx, SettingsPresenter.ZIP_CODE, SettingsPresenter.DEFAULT_ZIP)
 
     override fun getWeather(){
-        interactor.getWeather(zipCode, this as Listener<ForecastList>)
+        interactor.getWeather(zipCode.toString(), this as Listener<ForecastList>)
     }
 
     override fun setWeather(forecastList: ForecastList) {

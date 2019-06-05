@@ -43,3 +43,7 @@ class LongPreference(val context: Context, val name: String, val default: Long){
         prefs.edit().putLong(name, value).apply()
     }
 }
+
+object DelegatesExt {
+    fun longPreference(context: Context, name: String, default: Long) = LongPreference(context, name, default)
+}

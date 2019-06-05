@@ -1,4 +1,7 @@
 package ss.virovitica.weatherapp.activity.settings
 
-interface ISettingsView {
+import ss.virovitica.weatherapp.utility.IView
+
+interface ISettingsView: IView {
+
 }

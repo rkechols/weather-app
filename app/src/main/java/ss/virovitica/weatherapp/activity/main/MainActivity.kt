@@ -1,5 +1,6 @@
 package ss.virovitica.weatherapp.activity.main
 
+import android.content.Context
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
@@ -16,6 +17,8 @@ import javax.inject.Inject
 import android.support.v7.widget.DividerItemDecoration
 
 class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: chapter 24
+    override val ctx: Context
+        get() = this
     private lateinit var presenter: IMainPresenter
     private lateinit var adapter: ForecastListAdapter
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
@@ -29,7 +32,7 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
-        setContentView(ss.virovitica.weatherapp.R.layout.activity_main)
+        setContentView(R.layout.activity_main)
         initToolbar()
         //set up the recycler view
         forecastList.layoutManager = LinearLayoutManager(this)
