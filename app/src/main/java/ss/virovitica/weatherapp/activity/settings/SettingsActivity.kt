@@ -6,8 +6,8 @@ import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.MenuItem
-import android.view.View
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.OnMapReadyCallback
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_settings.*
@@ -44,6 +44,11 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
             presenter.zipCode = zipString.toLong()
             toast(R.string.zipCode_saved)
         }
+        //load the map
+        val map: MapView = findViewById(R.id.mapView)
+        map.onCreate(null)
+        map.onResume()
+        map.getMapAsync(this)
     }
 
     override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {

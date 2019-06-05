@@ -1,4 +1,24 @@
 <resources>
-    <!--google maps API key-->
-    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyC7JLMZX7k_lNll_-fnltGyLTUxNf1fckA</string>
+    <!--
+    Before you run your application, you need a Google Maps API key.
+
+    To get one, follow this link, follow the directions and press "Create" at the end:
+
+    https://console.developers.google.com/flows/enableapi?apiid=maps_android_backend&keyType=CLIENT_SIDE_ANDROID&r=87:51:5F:E3:AB:48:97:5C:E1:E2:B3:69:F7:E0:8E:5A:AD:E0:1F:02%3Bss.virovitica.testmap
+
+    You can also add your credentials to an existing key, using these values:
+
+    Package name:
+    87:51:5F:E3:AB:48:97:5C:E1:E2:B3:69:F7:E0:8E:5A:AD:E0:1F:02
+
+    SHA-1 certificate fingerprint:
+    87:51:5F:E3:AB:48:97:5C:E1:E2:B3:69:F7:E0:8E:5A:AD:E0:1F:02
+
+    Alternatively, follow the directions here:
+    https://developers.google.com/maps/documentation/android/start#get-key
+
+    Once you have your key (it starts with "AIza"), replace the "google_maps_key"
+    string in this file.
+    -->
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyARNEgWAV7FzC3dp3SnulTsvynC6IWiwbM</string>
 </resources>
