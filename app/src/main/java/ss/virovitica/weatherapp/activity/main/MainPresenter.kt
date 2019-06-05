@@ -28,4 +28,8 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
     override fun closeDatabase() {
         interactor.closeDatabase()
     }
+
+    override fun openDatabase() {
+        interactor.openDatabase()
+    }
 }

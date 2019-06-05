@@ -12,8 +12,9 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_settings.*
 import kotlinx.android.synthetic.main.toolbar.*
-import org.jetbrains.anko.toast
+import org.jetbrains.anko.*
 import ss.virovitica.weatherapp.R
+import ss.virovitica.weatherapp.activity.main.MainActivity
 import javax.inject.Inject
 
 class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
@@ -43,6 +44,7 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
         goButton.setOnClickListener {
             presenter.zipCode = zipString.toLong()
             toast(R.string.zipCode_saved)
+            startActivity(intentFor<MainActivity>().clearTop())
         }
         //load the map
         val map: MapView = findViewById(R.id.mapView)

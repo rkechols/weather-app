@@ -8,4 +8,5 @@ interface IMainInteractor{
     fun getWeather(zipCode: String, listener: Listener<ForecastList>)
     fun getForecast(id: String): Forecast?
     fun closeDatabase()
+    fun openDatabase()
 }

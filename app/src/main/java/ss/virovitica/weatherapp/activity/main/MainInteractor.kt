@@ -11,7 +11,7 @@ import javax.inject.Inject
 
 class MainInteractor @Inject constructor(private val database: RealmHelper): IMainInteractor {
     var forecastList: ForecastList? = null
-    override fun getWeather(zipCode: String, listener: Listener<ForecastList>) {
+    override fun getWeather(zipCode: String, listener: Listener<ForecastList>) { //TODO: have this get called when the go button is pressed
         doAsync {
             val result = RequestForecastCommand(zipCode).execute()
             uiThread {
@@ -32,5 +32,9 @@ class MainInteractor @Inject constructor(private val database: RealmHelper): IMa
 
     override fun closeDatabase() {
         database.close()
+    }
+
+    override fun openDatabase() {
+        database.open()
     }
 }

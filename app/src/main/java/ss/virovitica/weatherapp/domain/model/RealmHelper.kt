@@ -7,7 +7,7 @@ import javax.inject.Singleton
 @Singleton
 class RealmHelper @Inject constructor() {
 
-    val realm: Realm = Realm.getDefaultInstance()
+    var realm: Realm = Realm.getDefaultInstance()
 
     fun <T> use(f: Realm.() -> T): T {
         val realm = Realm.getDefaultInstance()
@@ -29,5 +29,9 @@ class RealmHelper @Inject constructor() {
 
     fun close(){
         realm.close()
+    }
+
+    fun open() {
+        realm = Realm.getDefaultInstance()
     }
 }

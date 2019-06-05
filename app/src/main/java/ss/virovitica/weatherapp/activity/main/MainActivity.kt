@@ -34,6 +34,7 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         initToolbar()
+        presenter.openDatabase()
         //set up the recycler view
         forecastList.layoutManager = LinearLayoutManager(this)
         forecastList.addItemDecoration(DividerItemDecoration(forecastList.context, DividerItemDecoration.VERTICAL))
