@@ -30,7 +30,7 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
         setContentView(R.layout.activity_settings)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        //set the zip code
+        //set the zip code EditText
         cityCode.setText(presenter.zipCode.toString())
         cityCode.addTextChangedListener(object: TextWatcher{
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
@@ -61,7 +61,14 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
         else -> false
     }
 
+    override fun setZipText(zipCode: String) {
+        cityCode.setText(zipCode)
+    }
+
     override fun onMapReady(googleMap: GoogleMap?) {
-        map = googleMap //TODO
+        map = googleMap
+        map?.setOnMapClickListener {
+            presenter.reverseGeocode(it.latitude, it.longitude)
+        }
     }
 }
