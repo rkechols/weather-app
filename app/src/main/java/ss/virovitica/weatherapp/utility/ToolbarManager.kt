@@ -3,8 +3,10 @@ package ss.virovitica.weatherapp.utility
 import android.support.v7.graphics.drawable.DrawerArrowDrawable
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.Toolbar
+import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import ss.virovitica.weatherapp.R
+import ss.virovitica.weatherapp.activity.settings.SettingsActivity
 
 interface ToolbarManager {
     val toolbar: Toolbar
@@ -19,7 +21,7 @@ interface ToolbarManager {
         toolbar.inflateMenu(R.menu.menu_main)
         toolbar.setOnMenuItemClickListener{
             when(it.itemId){
-                //R.id.action_settings -> toolbar.ctx.startActivity<SettingsActivity>()
+                R.id.action_settings -> toolbar.ctx.startActivity<SettingsActivity>()
                 else -> toolbar.ctx.toast("Unknown option")
             }
             true

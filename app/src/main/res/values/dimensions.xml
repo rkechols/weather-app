@@ -8,4 +8,5 @@
     <dimen name="extra_large_text">30sp</dimen>
     <dimen name="icon_size">48dp</dimen>
     <dimen name="full_image_size">64dp</dimen>
+    <dimen name="forecast_item_height">160dp</dimen>
 </resources>

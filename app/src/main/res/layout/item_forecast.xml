@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="@dimen/forecast_item_height"
     android:orientation="horizontal"
     android:background="?attr/selectableItemBackground"
     android:padding="@dimen/normal_spacing"

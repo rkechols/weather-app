@@ -4,8 +4,7 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="@dimen/normal_spacing">
+        android:orientation="vertical">
 
     <include layout="@layout/toolbar"/>
     
@@ -13,8 +12,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            tools:ignore="UseCompoundDrawables">
+            android:gravity="center_horizontal"
+            tools:ignore="UseCompoundDrawables"
+            android:padding="@dimen/large_spacing">
         
         <ImageView
                 android:layout_width="@dimen/full_image_size"

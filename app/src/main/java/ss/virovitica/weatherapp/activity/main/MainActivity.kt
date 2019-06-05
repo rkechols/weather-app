@@ -13,6 +13,7 @@ import ss.virovitica.weatherapp.adapter.ForecastListAdapter
 import ss.virovitica.weatherapp.domain.model.ForecastList
 import ss.virovitica.weatherapp.utility.ToolbarManager
 import javax.inject.Inject
+import android.support.v7.widget.DividerItemDecoration
 
 class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: chapter 24
     private lateinit var presenter: IMainPresenter
@@ -28,10 +29,11 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(ss.virovitica.weatherapp.R.layout.activity_main)
         initToolbar()
         //set up the recycler view
         forecastList.layoutManager = LinearLayoutManager(this)
+        forecastList.addItemDecoration(DividerItemDecoration(forecastList.context, DividerItemDecoration.VERTICAL))
         attachToScroll(forecastList)
         forecastList.adapter = adapter
         //get weather (async)
