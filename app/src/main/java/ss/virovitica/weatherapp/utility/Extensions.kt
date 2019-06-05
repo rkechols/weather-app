@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.TextView
 import java.text.DateFormat
 import java.util.*
+import kotlin.reflect.KProperty
 
 val View.ctx: Context
     get() = context
@@ -26,4 +27,19 @@ fun View.slideExit() {
 }
 fun View.slideEnter() {
     if (translationY < 0f) animate().translationY(0f)
+}
+
+class LongPreference(val context: Context, val name: String, val default: Long){
+
+    val prefs by lazy {
+        context.getSharedPreferences("default", Context.MODE_PRIVATE)
+    }
+
+    operator fun getValue(thisRef: Any?, property: KProperty<*>): Long {
+        return prefs.getLong(name, default)
+    }
+
+    operator fun setValue(thisRef: Any?, property: KProperty<*>, value: Long) {
+        prefs.edit().putLong(name, value).apply()
+    }
 }

@@ -3,6 +3,7 @@ package ss.virovitica.weatherapp.utility
 import android.support.v7.graphics.drawable.DrawerArrowDrawable
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.Toolbar
+import org.jetbrains.anko.toast
 import ss.virovitica.weatherapp.R
 
 interface ToolbarManager {
@@ -16,7 +17,13 @@ interface ToolbarManager {
 
     fun initToolbar(){
         toolbar.inflateMenu(R.menu.menu_main)
-        toolbar.setOnMenuItemClickListener{ up() }
+        toolbar.setOnMenuItemClickListener{
+            when(it.itemId){
+                //R.id.action_settings -> toolbar.ctx.startActivity<SettingsActivity>()
+                else -> toolbar.ctx.toast("Unknown option")
+            }
+            true
+        }
     }
 
     fun enableHomeAsUp(up: () -> Unit) {
@@ -24,10 +31,7 @@ interface ToolbarManager {
         toolbar.setNavigationOnClickListener { up() }
     }
 
-    private fun createUpDrawable() = with(DrawerArrowDrawable(toolbar.ctx)){
-        progress = 1f
-        this
-    }
+    private fun createUpDrawable() = DrawerArrowDrawable(toolbar.ctx).apply { progress = 1f }
 
     fun attachToScroll(recyclerView: RecyclerView) {
         recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
