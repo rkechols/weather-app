@@ -25,4 +25,8 @@ class SettingsPresenter @Inject constructor(private val view: ISettingsView, pri
     override fun onError() {
         view.ctx.longToast(R.string.zipCode_not_found)
     }
+
+    override fun unsubscribe() {
+        interactor.unsubscribe()
+    }
 }

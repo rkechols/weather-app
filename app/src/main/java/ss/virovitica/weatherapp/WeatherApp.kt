@@ -9,7 +9,9 @@ import io.realm.Realm
 import ss.virovitica.weatherapp.di.AppComponent
 import ss.virovitica.weatherapp.di.AppModule
 import ss.virovitica.weatherapp.di.DaggerAppComponent
-import ss.virovitica.weatherapp.domain.model.RealmHelper
+import ss.virovitica.weatherapp.di.NetModule
+import ss.virovitica.weatherapp.net.ApiClient.Companion.BASE_URL
+import ss.virovitica.weatherapp.net.ApiClient.Companion.TIMEOUT_SECONDS
 import javax.inject.Inject
 
 class WeatherApp: Application(), HasActivityInjector {
@@ -38,12 +40,8 @@ class WeatherApp: Application(), HasActivityInjector {
     private fun buildComponent(): AppComponent =
         DaggerAppComponent.builder()
             .appModule(AppModule(instance))
+            .netModule(NetModule(TIMEOUT_SECONDS, BASE_URL))
             .build()
-
-    override fun onTerminate() {
-        //RealmHelper.instance.close() //last close
-        super.onTerminate()
-    }
 
     override fun activityInjector(): AndroidInjector<Activity> = dispatchingAndroidActivityInjector
 }

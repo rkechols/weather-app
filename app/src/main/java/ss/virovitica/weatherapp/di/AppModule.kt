@@ -4,7 +4,6 @@ import dagger.Module
 import dagger.Provides
 import ss.virovitica.weatherapp.WeatherApp
 import ss.virovitica.weatherapp.domain.model.Forecast
-import ss.virovitica.weatherapp.domain.model.RealmHelper
 import javax.inject.Singleton
 
 @Module

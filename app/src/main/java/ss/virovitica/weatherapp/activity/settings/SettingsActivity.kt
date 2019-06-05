@@ -57,6 +57,11 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
         map.getMapAsync(this)
     }
 
+    override fun onDestroy() {
+        presenter.unsubscribe()
+        super.onDestroy()
+    }
+
     override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
         android.R.id.home -> {
             onBackPressed()

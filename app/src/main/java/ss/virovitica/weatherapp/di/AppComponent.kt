@@ -6,7 +6,7 @@ import ss.virovitica.weatherapp.WeatherApp
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = [AppModule::class, AndroidInjectionModule::class, ActivityModule::class])
+@Component(modules = [AppModule::class, NetModule::class, AndroidInjectionModule::class, ActivityModule::class])
 interface AppComponent {
     fun inject(app: WeatherApp)
 }
