@@ -9,6 +9,9 @@ import android.view.MenuItem
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_settings.*
 import kotlinx.android.synthetic.main.toolbar.*
@@ -23,6 +26,7 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
         get() = this
     private var zipString = ""
     private var map: GoogleMap? = null
+    private var marker: Marker? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
@@ -62,12 +66,18 @@ class SettingsActivity: AppCompatActivity(), ISettingsView, OnMapReadyCallback {
     }
 
     override fun setZipText(zipCode: String) {
+        zipString = zipCode
         cityCode.setText(zipCode)
+        marker?.title = zipCode
+        marker?.showInfoWindow()
+
     }
 
     override fun onMapReady(googleMap: GoogleMap?) {
         map = googleMap
         map?.setOnMapClickListener {
+            marker?.remove()
+            marker = map?.addMarker(MarkerOptions().position(LatLng(it.latitude, it.longitude)))
             presenter.reverseGeocode(it.latitude, it.longitude)
         }
     }
