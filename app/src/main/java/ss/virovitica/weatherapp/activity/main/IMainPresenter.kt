@@ -7,5 +7,4 @@ interface IMainPresenter {
     fun getWeather()
     fun setWeather(forecastList: ForecastList)
     fun closeDatabase()
-    fun openDatabase()
 }

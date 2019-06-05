@@ -16,7 +16,7 @@ import ss.virovitica.weatherapp.utility.ToolbarManager
 import javax.inject.Inject
 import android.support.v7.widget.DividerItemDecoration
 
-class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: chapter 24
+class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: chapter 26
     override val ctx: Context
         get() = this
     private lateinit var presenter: IMainPresenter
@@ -34,7 +34,6 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         initToolbar()
-        presenter.openDatabase()
         //set up the recycler view
         forecastList.layoutManager = LinearLayoutManager(this)
         forecastList.addItemDecoration(DividerItemDecoration(forecastList.context, DividerItemDecoration.VERTICAL))

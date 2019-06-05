@@ -33,8 +33,4 @@ class MainInteractor @Inject constructor(private val database: RealmHelper): IMa
     override fun closeDatabase() {
         database.close()
     }
-
-    override fun openDatabase() {
-        database.open()
-    }
 }

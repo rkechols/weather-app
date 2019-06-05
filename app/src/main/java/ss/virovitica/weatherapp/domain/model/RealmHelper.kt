@@ -30,8 +30,4 @@ class RealmHelper @Inject constructor() {
     fun close(){
         realm.close()
     }
-
-    fun open() {
-        realm = Realm.getDefaultInstance()
-    }
 }
