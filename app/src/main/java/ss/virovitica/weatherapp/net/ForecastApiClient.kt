@@ -21,6 +21,8 @@ class ForecastApiClient @Inject constructor(@Named(NetModule.FORECAST_RETROFIT) 
         private const val CNT = "cnt"
         private const val APP_ID = "APPID"
         private const val Q = "q"
+        private const val LAT = "lat"
+        private const val LON = "lon"
 
         private const val MODE_VAL = "json"
         private const val UNITS_VAL = "metric"
@@ -31,9 +33,14 @@ class ForecastApiClient @Inject constructor(@Named(NetModule.FORECAST_RETROFIT) 
     fun requestForecast(zipCode: String): Observable<ForecastResult> {
         return retrofit.create(ForecastClient::class.java).getForecast(MODE_VAL, UNITS_VAL, CNT_VAL, APP_ID_VAL, zipCode)
     }
+    fun requestForecast(latitude: Double, longitude: Double): Observable<ForecastResult> {
+        return retrofit.create(ForecastClient::class.java).getForecast(MODE_VAL, UNITS_VAL, CNT_VAL, APP_ID_VAL, latitude.toString(), longitude.toString())
+    }
 
     private interface ForecastClient{
         @GET(PATH)
         fun getForecast(@Query(MODE) mode: String, @Query(UNITS) units: String, @Query(CNT) cnt: String, @Query(APP_ID) appId: String, @Query(Q) zip: String): Observable<ForecastResult>
+        @GET(PATH)
+        fun getForecast(@Query(MODE) mode: String, @Query(UNITS) units: String, @Query(CNT) cnt: String, @Query(APP_ID) appId: String, @Query(LAT) lat: String, @Query(LON) lon: String): Observable<ForecastResult>
     }
 }

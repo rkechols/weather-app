@@ -7,5 +7,6 @@ import ss.virovitica.weatherapp.utility.Listener
 
 interface IMainInteractor: Interactor{
     fun getWeather(zipCode: String, listener: Listener<ForecastList>)
+    fun getWeather(listener: Listener<ForecastList>)
     fun getForecast(id: String): Forecast?
 }

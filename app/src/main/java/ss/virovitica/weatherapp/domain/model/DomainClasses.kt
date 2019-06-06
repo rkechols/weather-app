@@ -13,3 +13,5 @@ open class ForecastList(var city: City? = City(), var country: String = "UNINITI
 
 open class Forecast(var id: String = "UNINITIALIZED", var date: String = "UNINITIALIZED", var description: String = "UNINITIALIZED",
                     var high: Int = 0, var low: Int = 0, var iconUrl: String = "UNINITIALIZED"): RealmObject()
+
+open class Location(var lat: Double = 0.0, var lon: Double = 0.0): RealmObject()

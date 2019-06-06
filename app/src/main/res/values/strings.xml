@@ -7,6 +7,7 @@
     <string name="settings">settings</string>
     <string name="city_zipcode">City Postal Code</string>
     <string name="go">APPLY</string>
-    <string name="zipCode_saved">Postal code saved</string>
+    <string name="location_saved">Location saved</string>
     <string name="zipCode_not_found">Postal code not found</string>
+    <string name="unknown_zip">&lt;GPS location&gt;</string>
 </resources>

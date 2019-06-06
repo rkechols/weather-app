@@ -4,6 +4,9 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.observers.DisposableObserver
 import io.reactivex.schedulers.Schedulers
+import ss.virovitica.weatherapp.domain.model.Location
+import ss.virovitica.weatherapp.domain.model.requestLatLon
+import ss.virovitica.weatherapp.domain.model.setLatLong
 import ss.virovitica.weatherapp.net.GeocodeApiClient
 import ss.virovitica.weatherapp.net.ReverseGeocodeResponse
 import ss.virovitica.weatherapp.utility.Listener
@@ -21,6 +24,7 @@ class SettingsInteractor @Inject constructor(private val geocodeApiClient: Geoco
     }
     private var disposable: CompositeDisposable? = null
     override fun reverseGeocode(latitude: Double, longitude: Double, listener: Listener<Long>) {
+        setLatLong(latitude, longitude)
         disposable = CompositeDisposable()
         disposable?.add(geocodeApiClient.reverseGeocode(latitude, longitude)
             .observeOn(AndroidSchedulers.mainThread())
@@ -28,7 +32,7 @@ class SettingsInteractor @Inject constructor(private val geocodeApiClient: Geoco
             .subscribeWith(object: DisposableObserver<ReverseGeocodeResponse>(){
                 override fun onNext(response: ReverseGeocodeResponse) {
                     val postalCode = extractPostalCode(response)
-                    if(postalCode != null) listener.onSuccess(postalCode.toLong())
+                    if(postalCode != null && postalCode.toLongOrNull() != null) listener.onSuccess(postalCode.toLong())
                     else listener.onError()
                 }
                 override fun onError(e: Throwable) = listener.onError()
@@ -36,6 +40,8 @@ class SettingsInteractor @Inject constructor(private val geocodeApiClient: Geoco
             })
         )
     }
+
+    override fun getLatLon(): Location? = requestLatLon()
 
     override fun unsubscribe() {
         if(disposable?.isDisposed == false) disposable?.dispose()

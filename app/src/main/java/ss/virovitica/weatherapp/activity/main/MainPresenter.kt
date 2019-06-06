@@ -8,9 +8,11 @@ import javax.inject.Inject
 
 class MainPresenter @Inject constructor(private val view: IMainView, private val interactor: IMainInteractor): IMainPresenter, Listener<ForecastList> {
     override var zipCode: Long by DelegatesExt.longPreference(view.ctx, SettingsPresenter.ZIP_CODE, SettingsPresenter.DEFAULT_ZIP)
+    override var usesLatLon: Long by DelegatesExt.longPreference(view.ctx, SettingsPresenter.LAT_LON_BOOL, SettingsPresenter.DEFAULT_LAT_LON)
 
     override fun getWeather(){
-        interactor.getWeather(zipCode.toString(), this as Listener<ForecastList>)
+        if(usesLatLon == 0L) interactor.getWeather(zipCode.toString(), this as Listener<ForecastList>)
+        else interactor.getWeather(this as Listener<ForecastList>)
     }
 
     override fun setWeather(forecastList: ForecastList) {
