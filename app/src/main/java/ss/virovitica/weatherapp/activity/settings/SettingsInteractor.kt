@@ -4,12 +4,12 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.observers.DisposableObserver
 import io.reactivex.schedulers.Schedulers
-import ss.virovitica.weatherapp.net.ApiClient
+import ss.virovitica.weatherapp.net.GeocodeApiClient
 import ss.virovitica.weatherapp.net.ReverseGeocodeResponse
 import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
-class SettingsInteractor @Inject constructor(private val apiClient: ApiClient): ISettingsInteractor {
+class SettingsInteractor @Inject constructor(private val geocodeApiClient: GeocodeApiClient): ISettingsInteractor {
     companion object{
         private fun extractPostalCode(response: ReverseGeocodeResponse): String?{
             val view = response.Response.View
@@ -22,7 +22,7 @@ class SettingsInteractor @Inject constructor(private val apiClient: ApiClient): 
     private var disposable: CompositeDisposable? = null
     override fun reverseGeocode(latitude: Double, longitude: Double, listener: Listener<Long>) {
         disposable = CompositeDisposable()
-        disposable?.add(apiClient.reverseGeocode(latitude, longitude)
+        disposable?.add(geocodeApiClient.reverseGeocode(latitude, longitude)
             .observeOn(AndroidSchedulers.mainThread())
             .subscribeOn(Schedulers.io())
             .subscribeWith(object: DisposableObserver<ReverseGeocodeResponse>(){

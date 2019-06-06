@@ -24,4 +24,8 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
     override fun onError() {
         view.toast("Failed to load the forecast")
     }
+
+    override fun unsubscribe() {
+        interactor.unsubscribe()
+    }
 }

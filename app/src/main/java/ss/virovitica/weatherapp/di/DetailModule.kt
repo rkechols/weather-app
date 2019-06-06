@@ -3,7 +3,6 @@ package ss.virovitica.weatherapp.di
 import dagger.Module
 import dagger.Provides
 import ss.virovitica.weatherapp.activity.detail.*
-import ss.virovitica.weatherapp.domain.command.RequestDayForecastCommand
 
 @Module
 class DetailModule {
@@ -13,8 +12,4 @@ class DetailModule {
     fun provideDetailPresenter(presenter: DetailPresenter): IDetailPresenter = presenter
     @Provides @PerActivity
     fun provideDetailInteractor(interactor: DetailInteractor): IDetailInteractor = interactor
-    @Provides
-    fun provideDayForecastCommand(activity: DetailActivity): RequestDayForecastCommand {
-        return RequestDayForecastCommand(activity.getForecastId())
-    }
 }
