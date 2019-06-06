@@ -46,7 +46,7 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
     override fun getWeather() = presenter.getWeather()
 
     override fun setWeather(weekForecast: ForecastList){ //callback from getWeather
-        toolbarTitle = "${weekForecast.city} (${weekForecast.country})"
+        toolbarTitle = "${weekForecast.city?.name} (${weekForecast.country})"
         adapter.cityName = weekForecast.city?.name
         adapter.weekForecast = weekForecast
         adapter.notifyDataSetChanged()

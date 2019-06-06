@@ -21,8 +21,8 @@ import javax.inject.Inject
 
 class DetailActivity: AppCompatActivity(), IDetailView, ToolbarManager {
     companion object {
-        val ID_KEY = "DetailActivity:id"
-        val CITY_NAME_KEY = "DetailActivity:cityName"
+        const val ID_KEY = "DetailActivity:id"
+        const val CITY_NAME_KEY = "DetailActivity:cityName"
         fun newIntent(context: Context, id: String, cityName: String?): Intent {
             val intent = Intent(context, DetailActivity::class.java)
             intent.putExtra(ID_KEY, id)

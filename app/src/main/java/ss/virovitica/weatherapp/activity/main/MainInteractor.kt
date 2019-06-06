@@ -11,7 +11,6 @@ import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
 class MainInteractor @Inject constructor(): IMainInteractor {
-    var forecastList: ForecastList? = null
     override fun getWeather(zipCode: String, listener: Listener<ForecastList>) {
         doAsync {
             val result = RequestForecastCommand(zipCode).execute()
@@ -19,7 +18,6 @@ class MainInteractor @Inject constructor(): IMainInteractor {
                 if(result.size > 0) listener.onSuccess(result)
                 else listener.onError()
             }
-            forecastList = result
             setForecast(result)
         }
     }
