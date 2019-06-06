@@ -4,7 +4,6 @@ import dagger.Module
 import dagger.Provides
 import ss.virovitica.weatherapp.activity.detail.*
 import ss.virovitica.weatherapp.domain.command.RequestDayForecastCommand
-import ss.virovitica.weatherapp.domain.model.RealmHelper
 
 @Module
 class DetailModule {
@@ -15,7 +14,7 @@ class DetailModule {
     @Provides @PerActivity
     fun provideDetailInteractor(interactor: DetailInteractor): IDetailInteractor = interactor
     @Provides
-    fun provideDayForecastCommand(activity: DetailActivity, realm: RealmHelper): RequestDayForecastCommand {
-        return RequestDayForecastCommand(activity.getForecastId(), realm)
+    fun provideDayForecastCommand(activity: DetailActivity): RequestDayForecastCommand {
+        return RequestDayForecastCommand(activity.getForecastId())
     }
 }

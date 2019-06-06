@@ -5,11 +5,12 @@ import org.jetbrains.anko.uiThread
 import ss.virovitica.weatherapp.domain.command.RequestForecastCommand
 import ss.virovitica.weatherapp.domain.model.Forecast
 import ss.virovitica.weatherapp.domain.model.ForecastList
-import ss.virovitica.weatherapp.domain.model.RealmHelper
+import ss.virovitica.weatherapp.domain.model.requestForecast
+import ss.virovitica.weatherapp.domain.model.setForecast
 import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
-class MainInteractor @Inject constructor(private val database: RealmHelper): IMainInteractor {
+class MainInteractor @Inject constructor(): IMainInteractor {
     var forecastList: ForecastList? = null
     override fun getWeather(zipCode: String, listener: Listener<ForecastList>) {
         doAsync {
@@ -19,18 +20,11 @@ class MainInteractor @Inject constructor(private val database: RealmHelper): IMa
                 else listener.onError()
             }
             forecastList = result
-            database.use {
-                deleteAll()
-                copyToRealm(result)
-            }
+            setForecast(result)
         }
     }
 
     override fun getForecast(id: String): Forecast? {
-        return database.requestForecast(id)
-    }
-
-    override fun closeDatabase() {
-        database.close()
+        return requestForecast(id)
     }
 }

@@ -21,17 +21,17 @@ class ApiClient @Inject constructor(private val retrofit: Retrofit) {
         const val APP_ID = "app_id"
         const val APP_CODE = "app_code"
 
-        const val C = "%2C"
-        const val TWOFIFTY = "250"
+        const val C = ","
+        const val RADIUS = "250"
         const val MODE_VAL = "retrieveAddresses"
         const val MAX_RESULTS_VAL = "1"
         const val GEN_VAL = "9"
-        const val APP_ID_VAL = "devportal-demo-20180625"
-        const val APP_CODE_VAL = "9v2BkviRwi9Ot26kp2IysQ"
+        const val APP_ID_VAL = "o44vSe7QdmWFDrs06a02"
+        const val APP_CODE_VAL = "1YE95C5tqQlZTOHG8gW3WA"
     }
 
     fun reverseGeocode(latitude: Double, longitude: Double): Observable<ReverseGeocodeResponse> {
-        val proxVal = latitude.toString() + C + longitude.toString() + C + TWOFIFTY
+        val proxVal = latitude.toString() + C + longitude.toString() + C + RADIUS
         return retrofit.create(GeocodeClient::class.java).getZipcode(proxVal, MODE_VAL, MAX_RESULTS_VAL, GEN_VAL, APP_ID_VAL, APP_CODE_VAL)
     }
 

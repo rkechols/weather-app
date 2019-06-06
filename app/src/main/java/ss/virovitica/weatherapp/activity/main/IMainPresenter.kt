@@ -6,5 +6,4 @@ interface IMainPresenter {
     var zipCode: Long
     fun getWeather()
     fun setWeather(forecastList: ForecastList)
-    fun closeDatabase()
 }
