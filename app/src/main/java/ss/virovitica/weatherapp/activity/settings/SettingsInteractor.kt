@@ -10,6 +10,15 @@ import ss.virovitica.weatherapp.utility.Listener
 import javax.inject.Inject
 
 class SettingsInteractor @Inject constructor(private val apiClient: ApiClient): ISettingsInteractor {
+    companion object{
+        private fun extractPostalCode(response: ReverseGeocodeResponse): String?{
+            val view = response.Response.View
+            if(view.isEmpty()) return null
+            val result = view[0].Result
+            if(result.isEmpty()) return null
+            return result[0].Location.Address.PostalCode
+        }
+    }
     private var disposable: CompositeDisposable? = null
     override fun reverseGeocode(latitude: Double, longitude: Double, listener: Listener<Long>) {
         disposable = CompositeDisposable()
@@ -17,8 +26,11 @@ class SettingsInteractor @Inject constructor(private val apiClient: ApiClient): 
             .observeOn(AndroidSchedulers.mainThread())
             .subscribeOn(Schedulers.io())
             .subscribeWith(object: DisposableObserver<ReverseGeocodeResponse>(){
-                override fun onNext(response: ReverseGeocodeResponse) =
-                    listener.onSuccess(response.Response.View[0].Result[0].Location.Address.PostalCode.toLong())
+                override fun onNext(response: ReverseGeocodeResponse) {
+                    val postalCode = extractPostalCode(response)
+                    if(postalCode != null) listener.onSuccess(postalCode.toLong())
+                    else listener.onError()
+                }
                 override fun onError(e: Throwable) = listener.onError()
                 override fun onComplete() {}
             })
