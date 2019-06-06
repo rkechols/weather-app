@@ -10,4 +10,5 @@
     <string name="location_saved">Location saved</string>
     <string name="zipCode_not_found">Postal code not found</string>
     <string name="unknown_zip">&lt;GPS location&gt;</string>
+    <string name="no_country">No country</string>
 </resources>
