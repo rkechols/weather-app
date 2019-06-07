@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VremenskiApp</string>
+    <string name="zipCode_not_found">Poštanski kod nije nađen</string>
+    <string name="weather_icon">ikon vremena</string>
+    <string name="unknown_zip">&lt;GPS lokacija&gt;</string>
+    <string name="no_country">Nema države</string>
+    <string name="min_temp">Minimalna temp.</string>
+    <string name="max_temp">Maximalna temp.</string>
+    <string name="humidity">Vlažnost</string>
+    <string name="go">PRIMENI</string>
+    <string name="few_clouds">Nekoliko oblaka</string>
+    <string name="location_saved">Lokacija sačuvana</string>
+    <string name="settings">podešavanja</string>
+    <string name="city_zipcode">Poštanski kod grada</string>
+</resources>

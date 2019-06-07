@@ -4,8 +4,9 @@ import io.realm.RealmList
 import ss.virovitica.weatherapp.net.Forecast
 import ss.virovitica.weatherapp.domain.model.ForecastList
 import ss.virovitica.weatherapp.net.ForecastResult
-import ss.virovitica.weatherapp.domain.model.Forecast as ModelForecast
 import java.text.DateFormat
+import ss.virovitica.weatherapp.domain.model.Forecast as ModelForecast
+import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 
@@ -33,6 +34,7 @@ class ForecastDataMapper {
     private fun generateIconUrl(iconCode: String): String = "http://openweathermap.org/img/w/$iconCode.png"
     private fun convertDate(date: Long): String {
         val df = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
-        return df.format(date)
+        val sdf = SimpleDateFormat("EEEE", Locale.getDefault())
+        return sdf.format(date) + ", " + df.format(date)
     }
 }
