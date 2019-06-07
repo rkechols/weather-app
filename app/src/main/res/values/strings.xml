@@ -11,4 +11,7 @@
     <string name="zipCode_not_found">Postal code not found</string>
     <string name="unknown_zip">&lt;GPS location&gt;</string>
     <string name="no_country">No country</string>
+    <string name="max_temp">Max temp</string>
+    <string name="min_temp">Min temp</string>
+    <string name="humidity">Humidity</string>
 </resources>

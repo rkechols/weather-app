@@ -52,15 +52,17 @@ class DetailActivity: AppCompatActivity(), IDetailView, ToolbarManager {
         Glide.with(ctx).load(forecast.iconUrl).into(icon)
         supportActionBar?.subtitle = date
         weatherDescription.text = description
-        bindWeather(high to maxTemperature, low to minTemperature)
+        bindWeather(high to maxTemperature, low to minTemperature, humidity to humidityText)
+        humidityText.textColor = color(android.R.color.holo_blue_light)
     }
 
     private fun bindWeather(vararg views: Pair<Int, TextView>) = views.forEach {
         it.second.text = it.first.toString()
         it.second.textColor = color(when (it.first) {
-            in -50..0 -> android.R.color.holo_red_dark
-            in 0..15 -> android.R.color.holo_orange_dark
-            else -> android.R.color.holo_green_dark
+            in -2000..5 -> android.R.color.holo_blue_dark
+            in 5..15 -> android.R.color.holo_green_dark
+            in 10..25 -> android.R.color.holo_orange_dark
+            else ->android.R.color.holo_red_dark
         })
     }
 

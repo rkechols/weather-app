@@ -4,7 +4,8 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
 
     <include layout="@layout/toolbar"/>
     
@@ -36,28 +37,69 @@
     <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal" android:gravity="center_horizontal">
 
-        <TextView
-                android:id="@+id/maxTemperature"
-                android:layout_width="0dp"
+        <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="@dimen/large_spacing"
-                android:gravity="center_horizontal"
-                android:textAppearance="@style/TextAppearance.AppCompat.Display3"
-                android:text="@string/_30"/>
+                android:orientation="vertical">
 
-        <TextView
-                android:id="@+id/minTemperature"
-                android:layout_width="0dp"
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_margin="@dimen/small_spacing"
+                    android:layout_height="wrap_content"
+                    android:text="@string/max_temp"/>
+
+            <TextView
+                    android:id="@+id/maxTemperature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_margin="@dimen/large_spacing"
+                    android:gravity="center_horizontal"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Display3"
+                    android:text="@string/_30"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="@dimen/large_spacing"
-                android:gravity="center_horizontal"
-                android:textAppearance="@style/TextAppearance.AppCompat.Display3"
-                android:text="@string/_10"/>
+                android:orientation="vertical">
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/small_spacing"
+                    android:text="@string/min_temp"/>
+
+            <TextView
+                    android:id="@+id/minTemperature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_margin="@dimen/large_spacing"
+                    android:gravity="center_horizontal"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Display3"
+                    android:text="@string/_10"/>
+
+        </LinearLayout>
 
     </LinearLayout>
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/humidity"/>
+
+    <TextView
+            android:id="@+id/humidityText"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_margin="@dimen/large_spacing"
+            android:gravity="center_horizontal"
+            android:textAppearance="@style/TextAppearance.AppCompat.Display3"
+            android:text="@string/_10"/>
 
 </LinearLayout>
