@@ -21,7 +21,7 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
         get() = this
     private lateinit var presenter: IMainPresenter
     private lateinit var adapter: ForecastListAdapter
-    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
+    override val toolbar by lazy { find<Toolbar>(R.id.toolbar) }
 
     @Inject
     fun inject(presenterIn: IMainPresenter, adapterIn: ForecastListAdapter){
