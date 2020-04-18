@@ -36,7 +36,7 @@ class MainActivity: AppCompatActivity(), IMainView, ToolbarManager { //TODO: cha
         initToolbar()
         //set up the recycler view
         forecastList.layoutManager = LinearLayoutManager(this)
-        forecastList.addItemDecoration(DividerItemDecoration(forecastList.context, DividerItemDecoration.VERTICAL))
+        forecastList.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         attachToScroll(forecastList)
         forecastList.adapter = adapter
         //get weather (async)
